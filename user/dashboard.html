@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Aware | User Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/user.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Enhanced dashboard styles */
+        .weather-widget {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            border-radius: 24px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .weather-info h3 {
+            font-size: 2rem;
+            margin: 5px 0;
+        }
+        .weather-icon {
+            font-size: 3rem;
+        }
+        .recent-alerts {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid var(--border-light);
+        }
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .alert-item:last-child {
+            border-bottom: none;
+        }
+        .alert-badge {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary-red);
+        }
+        .alert-badge.high { background: #dc2626; box-shadow: 0 0 8px #dc2626; }
+        .alert-badge.medium { background: #f59e0b; }
+        .alert-badge.low { background: #10b981; }
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .action-btn {
+            background: var(--soft-red);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--dark-red);
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .action-btn:hover {
+            background: var(--primary-red);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .action-btn i {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .progress-section {
+            background: var(--light-gray);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        .progress-bar-container {
+            background: #e0e0e0;
+            border-radius: 20px;
+            height: 12px;
+            margin: 15px 0;
+        }
+        .progress-fill {
+            background: var(--primary-red);
+            width: 78%;
+            height: 12px;
+            border-radius: 20px;
+        }
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .resource-tag {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: var(--primary-red);
+            font-size: 0.9rem;
+            border: 1px solid var(--border-light);
+        }
+        .resource-tag:hover {
+            background: var(--primary-red);
+            color: white;
+        }
+        .tip-of-day {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            border-left: 5px solid var(--primary-red);
+            margin: 30px 0;
+        }
+        @media (max-width: 768px) {
+            .weather-widget { flex-direction: column; text-align: center; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="../index.html" class="logo"><i class="fas fa-leaf"></i> Climate Aware</a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="awareness.html">Awareness</a>
+                <a href="alerts.html">Alerts</a>
+                <a href="preparedness.html">Preparedness</a>
+                <a href="../auth/login.html" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Welcome Section -->
+        <div class="dashboard-welcome">
+            <h1>Welcome back, <span id="userName">Climate Warrior</span>! <i class="fas fa-hand-peace"></i></h1>
+            <p>Here's your climate readiness snapshot for today</p>
+        </div>
+
+        <!-- Weather Widget -->
+        <div class="weather-widget">
+            <div class="weather-info">
+                <i class="fas fa-map-marker-alt"></i> <span id="userLocation">Your City</span>
+                <h3 id="weatherTemp">72°F</h3>
+                <p id="weatherDesc">Partly Cloudy</p>
+            </div>
+            <div class="weather-icon">
+                <i class="fas fa-cloud-sun"></i>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card red-bg">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Active Alerts</h3>
+                <p id="activeAlertCount">3</p>
+                <small>in your area</small>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>Preparedness Score</h3>
+                <p id="prepScore">78%</p>
+                <small>↑ 5% this month</small>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-newspaper"></i>
+                <h3>Resources Read</h3>
+                <p id="resourcesRead">12</p>
+                <small>climate articles</small>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-week"></i>
+                <h3>Active Streak</h3>
+                <p id="streakDays">7</p>
+                <small>days checking in</small>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <a href="alerts.html" class="action-btn">
+                <i class="fas fa-bell"></i>
+                View Alerts
+            </a>
+            <a href="preparedness.html" class="action-btn">
+                <i class="fas fa-kit-medical"></i>
+                Update Kit
+            </a>
+            <a href="awareness.html" class="action-btn">
+                <i class="fas fa-graduation-cap"></i>
+                Learn More
+            </a>
+            <a href="#" class="action-btn" onclick="shareReport()">
+                <i class="fas fa-share-alt"></i>
+                Share Report
+            </a>
+        </div>
+
+        <!-- Recent Alerts Section -->
+        <div class="recent-alerts">
+            <h2><i class="fas fa-bell"></i> Recent Alerts in Your Area</h2>
+            <div id="recentAlertsList">
+                <div class="alert-item">
+                    <div class="alert-badge high"></div>
+                    <div><strong>⚠️ Heat Advisory</strong><br><small>Extreme heat expected today - stay hydrated</small></div>
+                    <span style="margin-left: auto; font-size: 0.8rem; color: #888;">2 hours ago</span>
+                </div>
+                <div class="alert-item">
+                    <div class="alert-badge medium"></div>
+                    <div><strong>🌊 Flood Watch</strong><br><small>Heavy rainfall predicted for tomorrow</small></div>
+                    <span style="margin-left: auto; font-size: 0.8rem; color: #888;">5 hours ago</span>
+                </div>
+                <div class="alert-item">
+                    <div class="alert-badge low"></div>
+                    <div><strong>💨 Air Quality Alert</strong><br><small>Moderate air quality - sensitive groups reduce outdoor activity</small></div>
+                    <span style="margin-left: auto; font-size: 0.8rem; color: #888;">Yesterday</span>
+                </div>
+            </div>
+            <a href="alerts.html" style="display: inline-block; margin-top: 15px; color: var(--primary-red);">View all alerts →</a>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <h2><i class="fas fa-chart-line"></i> Your Preparedness Progress</h2>
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="progressFill" style="width: 78%"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                <span>Beginner</span>
+                <span>Getting Ready</span>
+                <span>Well Prepared</span>
+                <span>Expert</span>
+            </div>
+            <div class="resource-links">
+                <a href="preparedness.html" class="resource-tag">Complete Emergency Kit Checklist</a>
+                <a href="awareness.html" class="resource-tag">Climate Risk Assessment</a>
+                <a href="preparedness.html" class="resource-tag">Family Emergency Plan</a>
+            </div>
+        </div>
+
+        <!-- Tip of the Day -->
+        <div class="tip-of-day">
+            <i class="fas fa-lightbulb" style="color: var(--primary-red); font-size: 1.5rem;"></i>
+            <h3 style="display: inline-block; margin-left: 10px;">Tip of the Day</h3>
+            <p id="tipOfDay" style="margin-top: 15px;">Check your emergency kit every 6 months. Replace expired food, batteries, and update medications.</p>
+        </div>
+
+        <!-- Upcoming Weather Risks -->
+        <div style="background: white; border-radius: 20px; padding: 25px; margin: 30px 0; border: 1px solid var(--border-light);">
+            <h2><i class="fas fa-calendar-alt"></i> 7-Day Climate Risk Forecast</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 15px; margin-top: 20px;">
+                <div style="text-align: center;"><strong>Mon</strong><br><i class="fas fa-sun"></i><br>Low Risk</div>
+                <div style="text-align: center;"><strong>Tue</strong><br><i class="fas fa-cloud-rain"></i><br>Medium</div>
+                <div style="text-align: center;"><strong>Wed</strong><br><i class="fas fa-bolt"></i><br>High Risk</div>
+                <div style="text-align: center;"><strong>Thu</strong><br><i class="fas fa-cloud-rain"></i><br>Medium</div>
+                <div style="text-align: center;"><strong>Fri</strong><br><i class="fas fa-sun"></i><br>Low Risk</div>
+                <div style="text-align: center;"><strong>Sat</strong><br><i class="fas fa-sun"></i><br>Low Risk</div>
+                <div style="text-align: center;"><strong>Sun</strong><br><i class="fas fa-cloud-sun"></i><br>Low Risk</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Climate Aware. All rights reserved. | <a href="#" style="color: white;">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="../js/user.js"></script>
+    <script>
+        // Enhanced dashboard functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load user data
+            const loggedUser = localStorage.getItem('climate_logged_user');
+            if (loggedUser) {
+                const user = JSON.parse(loggedUser);
+                document.getElementById('userName').textContent = user.name.split(' ')[0];
+            }
+            
+            // Update alert count from localStorage
+            const alerts = JSON.parse(localStorage.getItem('climate_alerts') || '[]');
+            document.getElementById('activeAlertCount').textContent = alerts.length;
+            
+            // Load preparedness score
+            let score = localStorage.getItem('preparedness_score');
+            if (!score) {
+                score = 78;
+                localStorage.setItem('preparedness_score', score);
+            }
+            document.getElementById('prepScore').textContent = score + '%';
+            document.getElementById('progressFill').style.width = score + '%';
+            
+            // Load resources read count
+            let resourcesRead = localStorage.getItem('resources_read');
+            if (!resourcesRead) {
+                resourcesRead = 12;
+                localStorage.setItem('resources_read', resourcesRead);
+            }
+            document.getElementById('resourcesRead').textContent = resourcesRead;
+            
+            // Load streak days
+            let streak = localStorage.getItem('streak_days');
+            if (!streak) {
+                streak = 7;
+                localStorage.setItem('streak_days', streak);
+            }
+            document.getElementById('streakDays').textContent = streak;
+            
+            // Simulate user location and weather
+            const locations = ['New York, NY', 'Los Angeles, CA', 'Chicago, IL', 'Miami, FL', 'Seattle, WA'];
+            const temps = ['68°F', '72°F', '65°F', '82°F', '58°F'];
+            const weathers = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Clear Sky', 'Light Rain'];
+            const randomIndex = Math.floor(Math.random() * locations.length);
+            document.getElementById('userLocation').textContent = locations[randomIndex];
+            document.getElementById('weatherTemp').textContent = temps[randomIndex];
+            document.getElementById('weatherDesc').textContent = weathers[randomIndex];
+            
+            // Tip of the day array
+            const tips = [
+                "Check your emergency kit every 6 months. Replace expired food, batteries, and update medications.",
+                "Know your evacuation routes and practice them with family twice a year.",
+                "Keep important documents in a waterproof container or digital cloud storage.",
+                "Learn basic first aid and CPR - it could save a life during an emergency.",
+                "Have a backup power source for essential medical equipment.",
+                "Store at least 3 days of water (1 gallon per person per day).",
+                "Keep cash on hand as ATMs may not work during power outages."
+            ];
+            document.getElementById('tipOfDay').textContent = tips[Math.floor(Math.random() * tips.length)];
+        });
+        
+        // Share report function
+        function shareReport() {
+            alert('📤 Share your climate readiness report:\n\nPreparedness Score: ' + localStorage.getItem('preparedness_score') + '%\nActive Alerts: ' + JSON.parse(localStorage.getItem('climate_alerts') || '[]').length + '\nResources Read: ' + localStorage.getItem('resources_read') + '\n\nCopy this information to share with family!');
+        }
+        
+        // Logout handler
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            localStorage.removeItem('climate_logged_user');
+        });
+    </script>
+</body>
+</html>

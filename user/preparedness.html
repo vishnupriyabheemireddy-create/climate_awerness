@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Aware | Preparedness Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/user.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Enhanced preparedness page styles */
+        .prep-hero {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .prep-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .prep-hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        .prep-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .prep-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s;
+        }
+        .prep-card:hover {
+            transform: translateY(-5px);
+        }
+        .prep-card i {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+        .prep-card h3 {
+            color: var(--dark-red);
+            margin-bottom: 15px;
+        }
+        .checklist-section {
+            background: var(--light-gray);
+            padding: 60px 0;
+            margin: 40px 0;
+            border-radius: 0;
+        }
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .checklist-category {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+        }
+        .checklist-category h3 {
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--soft-red);
+            padding-bottom: 10px;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-red);
+            cursor: pointer;
+        }
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+        .checklist-item.checked label {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .emergency-contacts {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid var(--border-light);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .contact-item {
+            background: var(--soft-red);
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+        }
+        .contact-item i {
+            font-size: 1.8rem;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+        .download-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #fff5f0, #ffe8e0);
+            border-radius: 24px;
+        }
+        .download-btn {
+            background: var(--primary-red);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px;
+            font-weight: 600;
+        }
+        .download-btn:hover {
+            background: var(--dark-red);
+        }
+        .step-progress {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+        }
+        .step .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            .step-progress { flex-direction: column; }
+            .prep-hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="../index.html" class="logo"><i class="fas fa-leaf"></i> Climate Aware</a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="awareness.html">Awareness</a>
+                <a href="alerts.html">Alerts</a>
+                <a href="preparedness.html" class="active">Preparedness</a>
+                <a href="../auth/login.html" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="prep-hero">
+            <div class="container">
+                <h1><i class="fas fa-kit-medical"></i> Emergency Preparedness Guide</h1>
+                <p>Your complete guide to staying safe before, during, and after climate emergencies</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- 4-Step Preparedness Process -->
+            <h2 style="text-align: center; color: var(--primary-red);">4 Steps to Climate Readiness</h2>
+            <div class="step-progress">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Be Aware</h3>
+                    <p>Know your local risks and sign up for alerts</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Make a Plan</h3>
+                    <p>Create family emergency communication plans</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Build a Kit</h3>
+                    <p>Assemble supplies for at least 72 hours</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Get Trained</h3>
+                    <p>Learn first aid and emergency response</p>
+                </div>
+            </div>
+
+            <!-- Main Preparedness Cards -->
+            <div class="prep-grid">
+                <div class="prep-card">
+                    <i class="fas fa-first-aid"></i>
+                    <h3>Build a Survival Kit</h3>
+                    <p>Essential items to sustain you and your family for at least 72 hours during an emergency.</p>
+                    <ul style="margin-top: 15px; list-style: none; text-align: left;">
+                        <li>✓ Water (1 gallon per person per day)</li>
+                        <li>✓ Non-perishable food (3-day supply)</li>
+                        <li>✓ First aid kit & medications</li>
+                        <li>✓ Flashlight & extra batteries</li>
+                        <li>✓ Battery-powered radio</li>
+                    </ul>
+                </div>
+                <div class="prep-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Create a Family Plan</h3>
+                    <p>Develop a communication and evacuation strategy for your household.</p>
+                    <ul style="margin-top: 15px; list-style: none; text-align: left;">
+                        <li>✓ Designate meeting places</li>
+                        <li>✓ Identify evacuation routes</li>
+                        <li>✓ Emergency contact list</li>
+                        <li>✓ Plan for pets & special needs</li>
+                        <li>✓ Practice drills regularly</li>
+                    </ul>
+                </div>
+                <div class="prep-card">
+                    <i class="fas fa-bell"></i>
+                    <h3>Stay Informed</h3>
+                    <p>Know where to get reliable information during a crisis.</p>
+                    <ul style="margin-top: 15px; list-style: none; text-align: left;">
+                        <li>✓ Enable Climate Aware alerts</li>
+                        <li>✓ NOAA weather radio</li>
+                        <li>✓ Local emergency services</li>
+                        <li>✓ Trusted news sources</li>
+                        <li>✓ Community notification systems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Checklists -->
+        <div class="checklist-section">
+            <div class="container">
+                <h2 style="text-align: center; color: var(--primary-red);"><i class="fas fa-check-double"></i> Emergency Preparedness Checklists</h2>
+                <div class="checklist-grid">
+                    <div class="checklist-category">
+                        <h3><i class="fas fa-water"></i> Flood Preparedness</h3>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Know your flood risk zone</label>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Elevate electrical appliances</label>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Prepare sandbags</label>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Keep important documents waterproof</label>
+                        </div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3><i class="fas fa-temperature-high"></i> Heatwave Preparedness</h3>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Stay hydrated (drink water frequently)</label>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Never leave kids/pets in cars</label>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Use fans or AC or visit cooling centers</label>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Wear light-colored, loose clothing</label>
+                        </div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3><i class="fas fa-wind"></i> Storm/Hurricane Prep</h3>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Board up windows or install shutters</label>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Trim trees and secure outdoor items</label>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Charge all electronics/power banks</label>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"><label>Know evacuation routes and shelters</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Emergency Contacts -->
+            <div class="emergency-contacts">
+                <h2 style="color: var(--primary-red);"><i class="fas fa-phone-alt"></i> Emergency Contacts</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="fas fa-ambulance"></i>
+                        <h4>Emergency Services</h4>
+                        <p style="font-size: 1.5rem; font-weight: bold;">911</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-tint"></i>
+                        <h4>Poison Control</h4>
+                        <p style="font-size: 1.2rem;">1-800-222-1222</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <h4>Red Cross</h4>
+                        <p style="font-size: 1.2rem;">1-800-RED-CROSS</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Climate Aware Support</h4>
+                        <p style="font-size: 1.2rem;">1-800-555-ALERT</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Section -->
+            <div class="download-section">
+                <h2 style="color: var(--primary-red);"><i class="fas fa-download"></i> Download Resources</h2>
+                <p>Get printable checklists and guides for offline access</p>
+                <div>
+                    <a href="#" class="download-btn" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> Emergency Guide PDF</a>
+                    <a href="#" class="download-btn" onclick="downloadChecklist()"><i class="fas fa-list-check"></i> Printable Checklist</a>
+                </div>
+            </div>
+
+            <!-- Family Emergency Plan Template -->
+            <div style="background: var(--soft-red); border-radius: 20px; padding: 30px; margin: 40px 0;">
+                <h2 style="color: var(--primary-red);"><i class="fas fa-family"></i> My Family Emergency Plan</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <input type="text" placeholder="Meeting Place #1" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #ddd; margin: 5px 0;">
+                        <input type="text" placeholder="Meeting Place #2" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #ddd; margin: 5px 0;">
+                    </div>
+                    <div>
+                        <input type="text" placeholder="Out-of-Town Contact" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #ddd; margin: 5px 0;">
+                        <input type="tel" placeholder="Contact Phone" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #ddd; margin: 5px 0;">
+                    </div>
+                    <div>
+                        <button class="btn-primary" style="width: 100%;" onclick="savePlan()">Save My Plan</button>
+                    </div>
+                </div>
+                <p id="planSavedMsg" style="margin-top: 15px; color: green; display: none;">✓ Your emergency plan has been saved!</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Climate Aware. All rights reserved. | <a href="#" style="color: white;">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="../js/user.js"></script>
+    <script>
+        // Toggle checklist items with strikethrough
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            const label = element.querySelector('label');
+            if (checkbox.checked) {
+                element.classList.add('checked');
+                label.style.textDecoration = 'line-through';
+                label.style.color = '#888';
+            } else {
+                element.classList.remove('checked');
+                label.style.textDecoration = 'none';
+                label.style.color = 'inherit';
+            }
+        }
+
+        // Download PDF simulation
+        function downloadPDF() {
+            alert('📄 Download started: Climate Emergency Guide.pdf\n\nIn a real implementation, this would download a comprehensive PDF guide with all preparedness information.');
+        }
+
+        function downloadChecklist() {
+            alert('✓ Download started: Emergency Checklist.pdf\n\nYour printable checklist is ready for download.');
+        }
+
+        // Save family plan to localStorage
+        function savePlan() {
+            const meeting1 = document.querySelector('input[placeholder="Meeting Place #1"]').value;
+            const meeting2 = document.querySelector('input[placeholder="Meeting Place #2"]').value;
+            const contact = document.querySelector('input[placeholder="Out-of-Town Contact"]').value;
+            const phone = document.querySelector('input[placeholder="Contact Phone"]').value;
+            
+            if (meeting1 || meeting2 || contact || phone) {
+                localStorage.setItem('family_emergency_plan', JSON.stringify({ meeting1, meeting2, contact, phone }));
+                const msg = document.getElementById('planSavedMsg');
+                msg.style.display = 'block';
+                setTimeout(() => { msg.style.display = 'none'; }, 3000);
+            } else {
+                alert('Please fill at least one field before saving.');
+            }
+        }
+
+        // Load saved plan on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedPlan = localStorage.getItem('family_emergency_plan');
+            if (savedPlan) {
+                const plan = JSON.parse(savedPlan);
+                if (plan.meeting1) document.querySelector('input[placeholder="Meeting Place #1"]').value = plan.meeting1;
+                if (plan.meeting2) document.querySelector('input[placeholder="Meeting Place #2"]').value = plan.meeting2;
+                if (plan.contact) document.querySelector('input[placeholder="Out-of-Town Contact"]').value = plan.contact;
+                if (plan.phone) document.querySelector('input[placeholder="Contact Phone"]').value = plan.phone;
+            }
+        });
+    </script>
+</body>
+</html>

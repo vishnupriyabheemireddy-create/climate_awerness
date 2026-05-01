@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Aware | Admin Login</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Enhanced admin login styles */
+        .admin-badge {
+            background: linear-gradient(135deg, #c52828, #9b1d1d);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .security-note {
+            background: #fbe9e9;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-size: 0.75rem;
+            text-align: center;
+            color: #666;
+        }
+        .security-note i {
+            color: #c52828;
+            margin-right: 5px;
+        }
+        .input-group {
+            position: relative;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+        }
+        .password-toggle:hover {
+            color: #c52828;
+        }
+        .error-message {
+            color: #dc2626;
+            font-size: 0.75rem;
+            margin-top: 5px;
+            display: none;
+            text-align: center;
+        }
+        .remember-admin {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            font-size: 0.85rem;
+        }
+        .remember-admin input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #c52828;
+        }
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-left: 10px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .demo-credentials {
+            background: #1a0f0b;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #f0e2dc;
+        }
+        .demo-credentials code {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 6px;
+            border-radius: 6px;
+            color: #ff9999;
+        }
+        .back-to-site {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .back-to-site a {
+            color: #c52828;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .back-to-site a:hover {
+            text-decoration: underline;
+        }
+        .warning-icon {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .warning-icon i {
+            font-size: 2rem;
+            color: #c52828;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="warning-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="admin-badge">
+                <i class="fas fa-lock"></i> ADMIN PORTAL
+            </div>
+            <h2>Administrator Access</h2>
+            <p>Secure login for authorized personnel only</p>
+            
+            <form id="adminLoginForm">
+                <div class="input-group">
+                    <i class="fas fa-user-shield"></i>
+                    <input type="text" id="adminUser" placeholder="Admin Username" required autocomplete="username">
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="adminPass" placeholder="Admin Password" required autocomplete="current-password">
+                    <button type="button" class="password-toggle" onclick="toggleAdminPassword()">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="remember-admin">
+                    <input type="checkbox" id="rememberAdmin">
+                    <label for="rememberAdmin">Remember me on this device</label>
+                </div>
+
+                <div class="error-message" id="adminLoginError"></div>
+
+                <button type="submit" class="btn-primary btn-block" id="adminLoginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Admin Login 
+                    <span class="loading-spinner" id="loadingSpinner"></span>
+                </button>
+            </form>
+
+            <div class="security-note">
+                <i class="fas fa-shield-virus"></i> This area is restricted. Unauthorized access is prohibited and monitored.
+            </div>
+
+            <div class="demo-credentials">
+                <strong><i class="fas fa-key"></i> Demo Admin Credentials</strong><br>
+                Username: <code>admin</code> | Password: <code>admin123</code><br>
+                <small style="color: #ccc;">Use these credentials for demo access</small>
+            </div>
+
+            <div class="back-to-site">
+                <a href="login.html"><i class="fas fa-arrow-left"></i> Back to User Login</a>
+            </div>
+
+            <p class="auth-footer" style="margin-top: 15px;">
+                <a href="../index.html"><i class="fas fa-home"></i> Return to Homepage</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        let adminPasswordVisible = false;
+        const adminPasswordInput = document.getElementById('adminPass');
+        const adminToggleBtn = document.querySelector('.password-toggle');
+        
+        function toggleAdminPassword() {
+            adminPasswordVisible = !adminPasswordVisible;
+            if (adminPasswordVisible) {
+                adminPasswordInput.type = 'text';
+                if (adminToggleBtn) {
+                    adminToggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                }
+            } else {
+                adminPasswordInput.type = 'password';
+                if (adminToggleBtn) {
+                    adminToggleBtn.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            }
+        }
+
+        // Form submission
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const adminLoginError = document.getElementById('adminLoginError');
+
+        // Admin credentials (in production, this would be server-side)
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'admin123'
+        };
+
+        // Load remembered admin
+        function loadRememberedAdmin() {
+            const rememberedAdmin = localStorage.getItem('remembered_admin');
+            if (rememberedAdmin) {
+                const adminUserField = document.getElementById('adminUser');
+                if (adminUserField) {
+                    adminUserField.value = rememberedAdmin;
+                }
+                const rememberCheckbox = document.getElementById('rememberAdmin');
+                if (rememberCheckbox) {
+                    rememberCheckbox.checked = true;
+                }
+            }
+        }
+
+        if (adminLoginForm) {
+            adminLoginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('adminUser').value.trim();
+                const password = document.getElementById('adminPass').value;
+                const rememberAdmin = document.getElementById('rememberAdmin').checked;
+                
+                // Basic validation
+                if (!username || !password) {
+                    if (adminLoginError) {
+                        adminLoginError.textContent = 'Please enter both username and password';
+                        adminLoginError.style.display = 'block';
+                    }
+                    return;
+                }
+                
+                // Show loading state
+                if (adminLoginBtn) {
+                    adminLoginBtn.disabled = true;
+                }
+                if (loadingSpinner) {
+                    loadingSpinner.style.display = 'inline-block';
+                }
+                if (adminLoginBtn) {
+                    adminLoginBtn.style.opacity = '0.7';
+                }
+                if (adminLoginError) {
+                    adminLoginError.style.display = 'none';
+                }
+                
+                // Simulate API call
+                setTimeout(function() {
+                    // Check credentials
+                    if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                        // Save admin session
+                        localStorage.setItem('admin_logged', 'true');
+                        localStorage.setItem('admin_logged_time', new Date().toISOString());
+                        
+                        // Save remember me preference
+                        if (rememberAdmin) {
+                            localStorage.setItem('remembered_admin', username);
+                        } else {
+                            localStorage.removeItem('remembered_admin');
+                        }
+                        
+                        // Redirect to admin dashboard
+                        window.location.href = '../admin/dashboard.html';
+                    } else {
+                        if (adminLoginError) {
+                            adminLoginError.textContent = 'Invalid admin credentials. Access denied.';
+                            adminLoginError.style.display = 'block';
+                        }
+                        if (adminLoginBtn) {
+                            adminLoginBtn.disabled = false;
+                        }
+                        if (loadingSpinner) {
+                            loadingSpinner.style.display = 'none';
+                        }
+                        if (adminLoginBtn) {
+                            adminLoginBtn.style.opacity = '1';
+                        }
+                        
+                        // Shake animation for error
+                        const authCard = document.querySelector('.auth-card');
+                        if (authCard) {
+                            authCard.style.animation = 'shake 0.5s ease';
+                            setTimeout(function() {
+                                if (authCard) {
+                                    authCard.style.animation = '';
+                                }
+                            }, 500);
+                        }
+                    }
+                }, 800);
+            });
+        }
+
+        // Clear error on input
+        const adminUserInput = document.getElementById('adminUser');
+        const adminPassInput = document.getElementById('adminPass');
+        
+        if (adminUserInput) {
+            adminUserInput.addEventListener('input', function() {
+                if (adminLoginError) {
+                    adminLoginError.style.display = 'none';
+                }
+            });
+        }
+        
+        if (adminPassInput) {
+            adminPassInput.addEventListener('input', function() {
+                if (adminLoginError) {
+                    adminLoginError.style.display = 'none';
+                }
+            });
+        }
+        
+        // Load remembered admin on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRememberedAdmin();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+.dashboard-welcome {
+    margin: 32px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-light);
+    text-align: center;
+}
+
+.stat-card.red-bg {
+    background: var(--primary-red);
+    color: white;
+}
+
+.stat-card i {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.awareness-grid, .prep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    margin: 40px 0;
+}
+
+.aware-card, .prep-card {
+    background: var(--pure-white);
+    border-radius: 20px;
+    padding: 28px;
+    text-align: center;
+    border: 1px solid var(--border-light);
+}
+
+.aware-card i, .prep-card i {
+    font-size: 2.2rem;
+    color: var(--primary-red);
+    margin-bottom: 16px;
+}
+
+.alerts-container {
+    margin-top: 30px;
+}
+
+.alert-card {
+    display: flex;
+    gap: 20px;
+    background: white;
+    border-left: 6px solid var(--primary-red);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}

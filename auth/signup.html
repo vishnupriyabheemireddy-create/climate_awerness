@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Aware | Sign Up</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Enhanced signup styles */
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background 0.3s;
+        }
+        .strength-text {
+            font-size: 0.7rem;
+            margin-top: 5px;
+            color: #666;
+        }
+        .terms-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            font-size: 0.85rem;
+        }
+        .terms-checkbox input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-red);
+        }
+        .terms-checkbox a {
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+        .social-signup {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+        .social-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--soft-red);
+            color: var(--primary-red);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .social-btn:hover {
+            background: var(--primary-red);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .error-message {
+            color: #dc2626;
+            font-size: 0.75rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .input-group.error input {
+            border-color: #dc2626;
+        }
+        .success-message {
+            color: #10b981;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-left: 10px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <a href="../index.html" class="auth-logo"><i class="fas fa-leaf"></i> Climate Aware</a>
+            <h2>Create Account</h2>
+            <p>Join the climate resilience movement</p>
+            
+            <form id="signupForm">
+                <div class="input-group" id="nameGroup">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="signupName" placeholder="Full name" required autocomplete="name">
+                </div>
+                <div class="error-message" id="nameError">Please enter your full name</div>
+
+                <div class="input-group" id="emailGroup">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="signupEmail" placeholder="Email address" required autocomplete="email">
+                </div>
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+
+                <div class="input-group" id="passwordGroup">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required autocomplete="new-password">
+                </div>
+                <div class="password-strength">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="strength-text" id="strengthText">Password strength: Weak</div>
+                <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+
+                <div class="input-group" id="confirmGroup">
+                    <i class="fas fa-check-circle"></i>
+                    <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                </div>
+                <div class="error-message" id="confirmError">Passwords do not match</div>
+
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="termsCheckbox" required>
+                    <label for="termsCheckbox">I agree to the <a href="#" onclick="return false;">Terms of Service</a> and <a href="#" onclick="return false;">Privacy Policy</a></label>
+                </div>
+                <div class="error-message" id="termsError" style="text-align: center;">You must agree to the terms</div>
+
+                <button type="submit" class="btn-primary btn-block" id="signupBtn">
+                    Sign Up <span class="loading-spinner" id="loadingSpinner"></span>
+                </button>
+            </form>
+
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Account created successfully! Redirecting...
+            </div>
+
+            <div class="social-signup">
+                <p style="color: #666; font-size: 0.85rem;">Or sign up with</p>
+                <div class="social-buttons">
+                    <a href="#" class="social-btn" onclick="socialSignup('Google'); return false;"><i class="fab fa-google"></i></a>
+                    <a href="#" class="social-btn" onclick="socialSignup('Facebook'); return false;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" onclick="socialSignup('Apple'); return false;"><i class="fab fa-apple"></i></a>
+                </div>
+            </div>
+
+            <p class="auth-footer">Already have an account? <a href="login.html">Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Password strength checker
+        const passwordInput = document.getElementById('signupPassword');
+        const confirmInput = document.getElementById('confirmPassword');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            if (password.length === 0) return { score: 0, text: 'Enter a password', color: '#e0e0e0' };
+            if (strength <= 1) return { score: 20, text: 'Very Weak', color: '#dc2626' };
+            if (strength === 2) return { score: 40, text: 'Weak', color: '#f59e0b' };
+            if (strength === 3) return { score: 60, text: 'Fair', color: '#f59e0b' };
+            if (strength === 4) return { score: 80, text: 'Good', color: '#10b981' };
+            return { score: 100, text: 'Strong', color: '#10b981' };
+        }
+
+        passwordInput.addEventListener('input', function() {
+            const strength = checkPasswordStrength(this.value);
+            strengthBar.style.width = strength.score + '%';
+            strengthBar.style.backgroundColor = strength.color;
+            strengthText.innerHTML = `Password strength: ${strength.text}`;
+            strengthText.style.color = strength.color;
+            
+            // Validate password length
+            if (this.value.length > 0 && this.value.length < 6) {
+                document.getElementById('passwordError').style.display = 'block';
+            } else {
+                document.getElementById('passwordError').style.display = 'none';
+            }
+            
+            // Check confirm password match
+            if (confirmInput.value.length > 0) {
+                if (this.value !== confirmInput.value) {
+                    document.getElementById('confirmError').style.display = 'block';
+                } else {
+                    document.getElementById('confirmError').style.display = 'none';
+                }
+            }
+        });
+
+        confirmInput.addEventListener('input', function() {
+            if (passwordInput.value !== this.value) {
+                document.getElementById('confirmError').style.display = 'block';
+            } else {
+                document.getElementById('confirmError').style.display = 'none';
+            }
+        });
+
+        // Real-time email validation
+        const emailInput = document.getElementById('signupEmail');
+        emailInput.addEventListener('input', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (this.value.length > 0 && !emailRegex.test(this.value)) {
+                document.getElementById('emailError').style.display = 'block';
+            } else {
+                document.getElementById('emailError').style.display = 'none';
+            }
+        });
+
+        // Name validation
+        const nameInput = document.getElementById('signupName');
+        nameInput.addEventListener('input', function() {
+            if (this.value.trim().length < 2) {
+                document.getElementById('nameError').style.display = 'block';
+            } else {
+                document.getElementById('nameError').style.display = 'none';
+            }
+        });
+
+        // Form submission
+        const signupForm = document.getElementById('signupForm');
+        const signupBtn = document.getElementById('signupBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const successMessage = document.getElementById('successMessage');
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validate all fields
+            let isValid = true;
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('termsCheckbox').checked;
+            
+            if (name.length < 2) {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (password.length < 6) {
+                document.getElementById('passwordError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (password !== confirm) {
+                document.getElementById('confirmError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!terms) {
+                document.getElementById('termsError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('termsError').style.display = 'none';
+            }
+            
+            if (!isValid) return;
+            
+            // Show loading state
+            signupBtn.disabled = true;
+            loadingSpinner.style.display = 'inline-block';
+            signupBtn.style.opacity = '0.7';
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Check if email already exists
+                let users = JSON.parse(localStorage.getItem('climate_users') || '[]');
+                if (users.find(u => u.email === email)) {
+                    alert('Email already registered. Please login instead.');
+                    signupBtn.disabled = false;
+                    loadingSpinner.style.display = 'none';
+                    signupBtn.style.opacity = '1';
+                    return;
+                }
+                
+                // Create new user
+                users.push({ name, email, password });
+                localStorage.setItem('climate_users', JSON.stringify(users));
+                
+                // Auto-login
+                localStorage.setItem('climate_logged_user', JSON.stringify({ name, email }));
+                
+                // Show success message
+                signupForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Redirect to dashboard after 2 seconds
+                setTimeout(() => {
+                    window.location.href = '../user/dashboard.html';
+                }, 2000);
+            }, 1000);
+        });
+
+        // Social signup simulation
+        function socialSignup(provider) {
+            alert(`${provider} signup would be available soon!\n\nFor demo purposes, please use email signup.`);
+        }
+
+        // Clear error styling on focus
+        const inputGroups = document.querySelectorAll('.input-group input');
+        inputGroups.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.remove('error');
+                const errorDiv = this.parentElement.nextElementSibling;
+                if (errorDiv && errorDiv.classList.contains('error-message')) {
+                    errorDiv.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

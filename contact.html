@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Aware | Contact Us</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Enhanced contact page styles */
+        .contact-hero {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .contact-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .contact-hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin: 50px 0;
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(197, 40, 40, 0.1);
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s ease;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+        .contact-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark-red);
+        }
+        .contact-form {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-light);
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(197, 40, 40, 0.1);
+        }
+        .contact-form button {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+        }
+        .map-section {
+            margin: 50px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .map-section iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--soft-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .social-link:hover {
+            background: var(--primary-red);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .faq-section {
+            background: var(--light-gray);
+            padding: 60px 0;
+            margin-top: 50px;
+        }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .faq-item {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-red);
+        }
+        .faq-item h4 {
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+        .office-hours {
+            background: var(--soft-red);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="index.html" class="logo"><i class="fas fa-leaf"></i> Climate Aware</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="active">Contact</a>
+                <a href="auth/login.html">Login</a>
+                <a href="auth/signup.html" class="btn-outline">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="contact-hero">
+            <div class="container">
+                <h1><i class="fas fa-headset"></i> Get In Touch</h1>
+                <p>We're here to help and answer any questions you might have</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Contact Grid -->
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Us</h3>
+                        <p>support@climateaware.org</p>
+                        <p>info@climateaware.org</p>
+                        <small>Response within 24 hours</small>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3>Call Us</h3>
+                        <p>+1 (800) 555-CLIMATE</p>
+                        <p>+1 (555) 123-4567</p>
+                        <small>Mon-Fri, 9am-6pm EST</small>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Visit Us</h3>
+                        <p>123 Climate Street</p>
+                        <p>Eco City, EC 12345</p>
+                        <p>United States</p>
+                    </div>
+                    <div class="office-hours">
+                        <i class="fas fa-clock"></i>
+                        <h4>Office Hours</h4>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                        <p>Saturday: 10:00 AM - 2:00 PM</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <h3 style="color: var(--primary-red); margin-bottom: 20px;"><i class="fas fa-paper-plane"></i> Send us a Message</h3>
+                    <input type="text" placeholder="Your Full Name" required>
+                    <input type="email" placeholder="Your Email Address" required>
+                    <input type="tel" placeholder="Phone Number (optional)">
+                    <select style="width: 100%; padding: 14px 18px; margin-bottom: 20px; border: 1px solid var(--border-light); border-radius: 12px; font-family: 'Inter', sans-serif;">
+                        <option>Select Inquiry Type</option>
+                        <option>General Question</option>
+                        <option>Technical Support</option>
+                        <option>Partnership Opportunity</option>
+                        <option>Report an Issue</option>
+                        <option>Media Inquiry</option>
+                    </select>
+                    <textarea rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn-primary">Send Message <i class="fas fa-arrow-right"></i></button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: #666;">
+                        <i class="fas fa-lock"></i> Your information is secure with us
+                    </p>
+                </form>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933075!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316bb6cc8b%3A0xd7c8da2d6f0d8a4b!2sClimate%20Aware!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <div class="container">
+                <h2 style="text-align: center; color: var(--primary-red);">Frequently Asked Questions</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h4><i class="fas fa-bell"></i> How do I receive alerts?</h4>
+                        <p>Sign up for free, then customize your alert preferences in your dashboard. You'll receive real-time notifications via email or SMS.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4><i class="fas fa-shield-alt"></i> Is my data secure?</h4>
+                        <p>Absolutely! We use industry-standard encryption and never share your personal information with third parties.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4><i class="fas fa-dollar-sign"></i> Is Climate Aware free?</h4>
+                        <p>Yes! Our basic services including alerts and awareness resources are completely free for all users.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4><i class="fas fa-chart-line"></i> How accurate are the alerts?</h4>
+                        <p>Our alerts come from verified meteorological sources and government agencies with high accuracy rates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Climate Aware. All rights reserved. | <a href="#" style="color: white;">Privacy Policy</a> | <a href="#" style="color: white;">Terms of Use</a></p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Contact form submission handler
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for reaching out! Our team will respond within 24 hours.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

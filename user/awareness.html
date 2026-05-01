@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Aware | Awareness Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/user.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Enhanced awareness hub styles */
+        .awareness-hero {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .awareness-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .awareness-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .filter-btn {
+            background: var(--soft-red);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark-red);
+            transition: all 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-red);
+            color: white;
+        }
+        .awareness-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .aware-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .aware-card:hover {
+            transform: translateY(-5px);
+        }
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+        .card-header i {
+            font-size: 2.5rem;
+        }
+        .card-content {
+            padding: 25px;
+        }
+        .card-content h3 {
+            color: var(--dark-red);
+            margin-bottom: 10px;
+        }
+        .read-more {
+            color: var(--primary-red);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .facts-section {
+            background: var(--light-gray);
+            padding: 60px 0;
+            margin: 40px 0;
+        }
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .fact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border-left: 4px solid var(--primary-red);
+        }
+        .fact-card i {
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+        .fact-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+        .video-section {
+            margin: 50px 0;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .video-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+        .video-thumb {
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        .video-card .video-content {
+            padding: 20px;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #fff5f0, #ffe8e0);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 50px 0;
+            text-align: center;
+        }
+        .quiz-question {
+            margin: 20px 0;
+        }
+        .quiz-option {
+            background: white;
+            padding: 12px 20px;
+            margin: 10px;
+            border-radius: 40px;
+            cursor: pointer;
+            display: inline-block;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+        }
+        .quiz-option:hover {
+            background: var(--primary-red);
+            color: white;
+        }
+        .quiz-option.correct {
+            background: #10b981;
+            color: white;
+        }
+        .quiz-option.wrong {
+            background: #dc2626;
+            color: white;
+        }
+        .quiz-result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .expandable-content {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: var(--soft-red);
+            border-radius: 12px;
+        }
+        .expandable-content.show {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .awareness-hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="../index.html" class="logo"><i class="fas fa-leaf"></i> Climate Aware</a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="awareness.html" class="active">Awareness</a>
+                <a href="alerts.html">Alerts</a>
+                <a href="preparedness.html">Preparedness</a>
+                <a href="../auth/login.html">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="awareness-hero">
+            <div class="container">
+                <h1><i class="fas fa-graduation-cap"></i> Climate Awareness Hub</h1>
+                <p>Educate yourself about climate risks and learn how to protect your community</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Category Filter -->
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">All Topics</button>
+                <button class="filter-btn" data-category="heat">Heatwaves</button>
+                <button class="filter-btn" data-category="flood">Flooding</button>
+                <button class="filter-btn" data-category="storm">Storms</button>
+                <button class="filter-btn" data-category="fire">Wildfires</button>
+            </div>
+
+            <!-- Awareness Cards Grid -->
+            <div class="awareness-grid" id="awarenessGrid">
+                <div class="aware-card" data-category="heat">
+                    <div class="card-header"><i class="fas fa-temperature-high"></i></div>
+                    <div class="card-content">
+                        <h3>Understanding Heatwaves</h3>
+                        <p>Heatwaves are prolonged periods of excessive heat, often combined with humidity. Learn how they affect human health and what precautions to take.</p>
+                        <a href="#" class="read-more" onclick="toggleExpand(this); return false;">Read More →</a>
+                        <div class="expandable-content">
+                            <strong>Key Facts:</strong><br>
+                            • Heatwaves are the deadliest natural hazard in many countries.<br>
+                            • Stay hydrated, avoid outdoor activities during peak hours (10 AM - 4 PM).<br>
+                            • Never leave children or pets in parked vehicles.<br>
+                            • Check on elderly neighbors and those with health conditions.
+                        </div>
+                    </div>
+                </div>
+                <div class="aware-card" data-category="flood">
+                    <div class="card-header"><i class="fas fa-water"></i></div>
+                    <div class="card-content">
+                        <h3>Flood Safety Guide</h3>
+                        <p>Floods are the most common natural disaster. Understand flood risks, warning signs, and how to stay safe before, during, and after flooding.</p>
+                        <a href="#" class="read-more" onclick="toggleExpand(this); return false;">Read More →</a>
+                        <div class="expandable-content">
+                            <strong>Flood Safety Tips:</strong><br>
+                            • Know your area's flood risk and evacuation routes.<br>
+                            • Turn Around, Don't Drown! Avoid flooded roads.<br>
+                            • Move to higher ground immediately if flooding occurs.<br>
+                            • Keep important documents in waterproof containers.
+                        </div>
+                    </div>
+                </div>
+                <div class="aware-card" data-category="storm">
+                    <div class="card-header"><i class="fas fa-wind"></i></div>
+                    <div class="card-content">
+                        <h3>Severe Storms & Hurricanes</h3>
+                        <p>Learn about hurricane formation, categories, and preparedness strategies to protect your home and family during storm season.</p>
+                        <a href="#" class="read-more" onclick="toggleExpand(this); return false;">Read More →</a>
+                        <div class="expandable-content">
+                            <strong>Storm Preparedness:</strong><br>
+                            • Have a hurricane kit ready (72 hours of supplies).<br>
+                            • Board up windows or install storm shutters.<br>
+                            • Know your evacuation zone and shelter locations.<br>
+                            • Secure outdoor furniture and loose objects.
+                        </div>
+                    </div>
+                </div>
+                <div class="aware-card" data-category="fire">
+                    <div class="card-header"><i class="fas fa-fire"></i></div>
+                    <div class="card-content">
+                        <h3>Wildfire Awareness</h3>
+                        <p>Wildfires are becoming more frequent and intense. Learn prevention tips, evacuation strategies, and how to protect your home.</p>
+                        <a href="#" class="read-more" onclick="toggleExpand(this); return false;">Read More →</a>
+                        <div class="expandable-content">
+                            <strong>Wildfire Safety:</strong><br>
+                            • Create a defensible space around your home (30-100 feet).<br>
+                            • Keep gutters and roofs clear of dry leaves.<br>
+                            • Have a go-bag ready with essentials.<br>
+                            • Follow evacuation orders immediately.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Climate Facts Section -->
+            <div class="facts-section">
+                <div class="container">
+                    <h2 style="text-align: center; color: var(--primary-red);"><i class="fas fa-chart-bar"></i> Shocking Climate Facts</h2>
+                    <div class="facts-grid">
+                        <div class="fact-card">
+                            <i class="fas fa-temperature-high"></i>
+                            <div class="fact-number">1.2°C</div>
+                            <p>Global temperature increase since pre-industrial times</p>
+                        </div>
+                        <div class="fact-card">
+                            <i class="fas fa-water"></i>
+                            <div class="fact-number">3x</div>
+                            <p>More frequent extreme floods than 50 years ago</p>
+                        </div>
+                        <div class="fact-card">
+                            <i class="fas fa-fire"></i>
+                            <div class="fact-number">5x</div>
+                            <p>Increase in wildfire seasons length since 1970s</p>
+                        </div>
+                        <div class="fact-card">
+                            <i class="fas fa-globe-americas"></i>
+                            <div class="fact-number">200M+</div>
+                            <p>People could be displaced by climate change by 2050</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Resources -->
+            <div class="video-section">
+                <h2 style="text-align: center; color: var(--primary-red);"><i class="fas fa-play-circle"></i> Educational Videos</h2>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumb"><i class="fas fa-play"></i></div>
+                        <div class="video-content">
+                            <h4>Climate Change 101</h4>
+                            <p>Understanding the basics of climate change and its impacts.</p>
+                            <a href="#" class="read-more" onclick="playVideo('Climate Change 101'); return false;">Watch Now →</a>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumb"><i class="fas fa-play"></i></div>
+                        <div class="video-content">
+                            <h4>Emergency Preparedness</h4>
+                            <p>Step-by-step guide to building your emergency kit.</p>
+                            <a href="#" class="read-more" onclick="playVideo('Emergency Preparedness'); return false;">Watch Now →</a>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumb"><i class="fas fa-play"></i></div>
+                        <div class="video-content">
+                            <h4>Community Resilience</h4>
+                            <p>How communities are adapting to climate challenges.</p>
+                            <a href="#" class="read-more" onclick="playVideo('Community Resilience'); return false;">Watch Now →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Quiz -->
+            <div class="quiz-section">
+                <h2 style="color: var(--primary-red);"><i class="fas fa-question-circle"></i> Test Your Knowledge</h2>
+                <p>How much do you know about climate preparedness?</p>
+                <div id="quizContainer">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> How many days of supplies should you have in your emergency kit?</p>
+                        <div class="quiz-option" onclick="checkQuizAnswer(this, 1, '72 hours')">24 hours</div>
+                        <div class="quiz-option" onclick="checkQuizAnswer(this, 1, '72 hours')">48 hours</div>
+                        <div class="quiz-option" onclick="checkQuizAnswer(this, 1, '72 hours')">72 hours</div>
+                        <div class="quiz-option" onclick="checkQuizAnswer(this, 1, '72 hours')">1 week</div>
+                    </div>
+                </div>
+                <div id="quizResult" class="quiz-result"></div>
+                <button class="btn-primary" onclick="resetQuiz()" style="margin-top: 20px;">Reset Quiz</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Climate Aware. All rights reserved. | <a href="#" style="color: white;">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="../js/user.js"></script>
+    <script>
+        // Expandable content toggle
+        function toggleExpand(element) {
+            const expandDiv = element.nextElementSibling;
+            expandDiv.classList.toggle('show');
+            element.textContent = expandDiv.classList.contains('show') ? 'Read Less ↑' : 'Read More →';
+        }
+
+        // Category filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.aware-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const category = btn.getAttribute('data-category');
+                
+                cards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Quiz functionality
+        let quizAnswered = false;
+        
+        function checkQuizAnswer(element, qNum, correctAnswer) {
+            if (quizAnswered) {
+                document.getElementById('quizResult').innerHTML = '<span style="color: #f59e0b;">You already answered this question! Click Reset to try again.</span>';
+                return;
+            }
+            
+            const answer = element.textContent;
+            const allOptions = document.querySelectorAll('.quiz-option');
+            
+            if (answer === correctAnswer) {
+                element.classList.add('correct');
+                document.getElementById('quizResult').innerHTML = '<span style="color: #10b981;">✓ Correct! Great job! You know your preparedness basics.</span>';
+                // Update resources read count
+                let resourcesRead = localStorage.getItem('resources_read') || 12;
+                resourcesRead = parseInt(resourcesRead) + 1;
+                localStorage.setItem('resources_read', resourcesRead);
+            } else {
+                element.classList.add('wrong');
+                document.getElementById('quizResult').innerHTML = '<span style="color: #dc2626;">✗ Oops! The correct answer is: 72 hours. FEMA recommends 3 days of supplies.</span>';
+            }
+            quizAnswered = true;
+        }
+        
+        function resetQuiz() {
+            const allOptions = document.querySelectorAll('.quiz-option');
+            allOptions.forEach(opt => {
+                opt.classList.remove('correct', 'wrong');
+            });
+            document.getElementById('quizResult').innerHTML = '';
+            quizAnswered = false;
+        }
+        
+        function playVideo(videoName) {
+            alert(`🎬 Playing: "${videoName}"\n\nIn a full implementation, this would open an educational video about climate awareness and preparedness.`);
+        }
+        
+        // Update resources read on page load if quiz was taken
+        document.addEventListener('DOMContentLoaded', () => {
+            // Track that user visited awareness page
+            let resourcesRead = localStorage.getItem('resources_read');
+            if (!resourcesRead) {
+                localStorage.setItem('resources_read', 12);
+            }
+        });
+    </script>
+</body>
+</html>

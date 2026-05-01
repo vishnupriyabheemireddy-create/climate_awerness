@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Aware | Live Alerts</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/user.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Enhanced alerts page styles */
+        .alerts-hero {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .alerts-hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        .alert-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+        }
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .severity-filter {
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: var(--soft-red);
+            color: var(--dark-red);
+        }
+        .severity-filter.active {
+            background: var(--primary-red);
+            color: white;
+        }
+        .notification-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+            background: #ccc;
+            border-radius: 30px;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+        }
+        .toggle-switch.active {
+            background: var(--primary-red);
+        }
+        .toggle-switch::after {
+            content: '';
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            transition: 0.3s;
+        }
+        .toggle-switch.active::after {
+            left: 25px;
+        }
+        .alerts-container {
+            margin: 20px 0;
+        }
+        .alert-card {
+            display: flex;
+            gap: 20px;
+            background: white;
+            border-left: 6px solid var(--primary-red);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s;
+            position: relative;
+        }
+        .alert-card:hover {
+            transform: translateX(5px);
+        }
+        .alert-card.high {
+            border-left-color: #dc2626;
+            background: linear-gradient(135deg, #fff 0%, #fef2f2 100%);
+        }
+        .alert-card.medium {
+            border-left-color: #f59e0b;
+        }
+        .alert-card.low {
+            border-left-color: #10b981;
+        }
+        .alert-icon {
+            font-size: 1.8rem;
+        }
+        .alert-card.high .alert-icon { color: #dc2626; }
+        .alert-card.medium .alert-icon { color: #f59e0b; }
+        .alert-card.low .alert-icon { color: #10b981; }
+        .alert-content {
+            flex: 1;
+        }
+        .alert-content h3 {
+            margin-bottom: 5px;
+        }
+        .alert-time {
+            font-size: 0.75rem;
+            color: #888;
+        }
+        .alert-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .alert-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-red);
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .alert-btn:hover {
+            background: var(--soft-red);
+        }
+        .no-alerts {
+            text-align: center;
+            padding: 60px;
+            background: var(--light-gray);
+            border-radius: 20px;
+            color: #666;
+        }
+        .subscribe-section {
+            background: var(--soft-red);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .location-input {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .location-input input {
+            padding: 12px 20px;
+            border-radius: 40px;
+            border: 1px solid var(--border-light);
+            width: 250px;
+        }
+        .alert-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 20px;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            display: none;
+        }
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--dark-red);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .alert-controls { flex-direction: column; align-items: stretch; }
+            .alert-card { flex-direction: column; text-align: center; }
+            .alert-icon { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="../index.html" class="logo"><i class="fas fa-leaf"></i> Climate Aware</a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="awareness.html">Awareness</a>
+                <a href="alerts.html" class="active">Alerts</a>
+                <a href="preparedness.html">Preparedness</a>
+                <a href="../auth/login.html">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="alerts-hero">
+            <div class="container">
+                <h1><i class="fas fa-bell"></i> Real-Time Climate Alerts</h1>
+                <p>Stay informed with live updates from official meteorological sources</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Alert Controls -->
+            <div class="alert-controls">
+                <div class="filter-group">
+                    <button class="severity-filter active" data-severity="all">All Alerts</button>
+                    <button class="severity-filter" data-severity="high">🔴 High Severity</button>
+                    <button class="severity-filter" data-severity="medium">🟡 Medium Severity</button>
+                    <button class="severity-filter" data-severity="low">🟢 Low Severity</button>
+                </div>
+                <div class="notification-toggle">
+                    <span><i class="fas fa-bell"></i> Push Notifications</span>
+                    <div class="toggle-switch" id="notificationToggle" onclick="toggleNotifications()"></div>
+                </div>
+            </div>
+
+            <!-- Alerts Container -->
+            <div id="alertsList" class="alerts-container">
+                <!-- Alerts will be dynamically loaded here -->
+            </div>
+
+            <!-- Subscribe Section -->
+            <div class="subscribe-section">
+                <h3><i class="fas fa-map-marker-alt"></i> Get Alerts for Your Area</h3>
+                <p>Subscribe to receive customized alerts based on your location</p>
+                <div class="location-input">
+                    <input type="text" id="locationInput" placeholder="Enter your city or zip code">
+                    <button class="btn-primary" onclick="subscribeToLocation()">Subscribe</button>
+                </div>
+                <p id="subscriptionStatus" style="margin-top: 15px; font-size: 0.9rem;"></p>
+            </div>
+
+            <!-- Alert Tips -->
+            <div style="background: white; border-radius: 20px; padding: 20px; margin: 30px 0; border: 1px solid var(--border-light);">
+                <h3><i class="fas fa-lightbulb"></i> Alert Response Tips</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                    <div><span style="color: #dc2626;">🔴 High Severity:</span> Take immediate action. Follow evacuation orders.</div>
+                    <div><span style="color: #f59e0b;">🟡 Medium Severity:</span> Stay alert. Prepare for possible emergency.</div>
+                    <div><span style="color: #10b981;">🟢 Low Severity:</span> Be aware. Monitor updates regularly.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Climate Aware. All rights reserved. | <a href="#" style="color: white;">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast-notification">
+        <i class="fas fa-bell"></i> <span id="toastMessage">New alert received!</span>
+    </div>
+
+    <script src="../js/user.js"></script>
+    <script>
+        // Sample alert data
+        let alerts = [
+            { id: 1, title: "Red Flag Warning", description: "Extreme heat expected in Southern Region. Temperatures may exceed 105°F. Stay hydrated and avoid outdoor activities.", severity: "high", time: "Just now", icon: "fa-temperature-high", location: "Southern Region" },
+            { id: 2, title: "Flash Flood Watch", description: "Heavy rainfall predicted for coastal areas. 2-4 inches expected. Avoid low-lying areas.", severity: "medium", time: "1 hour ago", icon: "fa-cloud-rain", location: "Coastal Areas" },
+            { id: 3, title: "Air Quality Alert", description: "Unhealthy air quality due to wildfire smoke. Sensitive groups should limit outdoor exposure.", severity: "medium", time: "3 hours ago", icon: "fa-smog", location: "Western District" },
+            { id: 4, title: "Thunderstorm Warning", description: "Severe thunderstorms with damaging winds up to 60 mph expected.", severity: "high", time: "5 hours ago", icon: "fa-bolt", location: "Central Valley" },
+            { id: 5, title: "Coastal Flood Advisory", description: "Minor coastal flooding during high tide. Avoid beach areas.", severity: "low", time: "Yesterday", icon: "fa-water", location: "Beach Cities" }
+        ];
+
+        let notificationsEnabled = localStorage.getItem('notifications_enabled') === 'true';
+        let subscribedLocation = localStorage.getItem('alert_location') || '';
+
+        // Load alerts from localStorage or use default
+        function loadAlerts() {
+            const storedAlerts = localStorage.getItem('climate_alerts');
+            if (storedAlerts && JSON.parse(storedAlerts).length > 0) {
+                const stored = JSON.parse(storedAlerts);
+                alerts = stored.map((a, idx) => ({
+                    id: idx + 1,
+                    title: a.title,
+                    description: a.desc,
+                    severity: a.severity,
+                    time: new Date(a.date).toLocaleString(),
+                    icon: a.severity === 'high' ? 'fa-exclamation-triangle' : (a.severity === 'medium' ? 'fa-cloud-rain' : 'fa-bell'),
+                    location: 'Your Area'
+                }));
+            }
+            renderAlerts('all');
+        }
+
+        function renderAlerts(severityFilter) {
+            const container = document.getElementById('alertsList');
+            let filteredAlerts = alerts;
+            
+            if (severityFilter !== 'all') {
+                filteredAlerts = alerts.filter(alert => alert.severity === severityFilter);
+            }
+            
+            if (filteredAlerts.length === 0) {
+                container.innerHTML = '<div class="no-alerts"><i class="fas fa-check-circle" style="font-size: 3rem; color: var(--primary-red);"></i><h3>No Active Alerts</h3><p>You\'re all safe! Check back later for updates.</p></div>';
+                return;
+            }
+            
+            container.innerHTML = filteredAlerts.map(alert => `
+                <div class="alert-card ${alert.severity}" data-severity="${alert.severity}">
+                    <div class="alert-icon"><i class="fas ${alert.icon}"></i></div>
+                    <div class="alert-content">
+                        <h3>⚠️ ${alert.title}</h3>
+                        <p>${alert.description}</p>
+                        <div class="alert-time"><i class="far fa-clock"></i> ${alert.time}</div>
+                        <div class="alert-actions">
+                            <button class="alert-btn" onclick="acknowledgeAlert(${alert.id})"><i class="fas fa-check"></i> Acknowledge</button>
+                            <button class="alert-btn" onclick="shareAlert(${alert.id})"><i class="fas fa-share-alt"></i> Share</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.severity-filter');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const severity = btn.getAttribute('data-severity');
+                renderAlerts(severity);
+            });
+        });
+
+        // Acknowledge alert
+        function acknowledgeAlert(alertId) {
+            const alert = alerts.find(a => a.id === alertId);
+            if (alert) {
+                showToast(`✓ Acknowledged: ${alert.title}`);
+                // Remove from active alerts (optional)
+                // alerts = alerts.filter(a => a.id !== alertId);
+                // renderAlerts('all');
+                // Update alert count
+                updateAlertCount();
+            }
+        }
+
+        // Share alert
+        function shareAlert(alertId) {
+            const alert = alerts.find(a => a.id === alertId);
+            if (alert) {
+                alert(`📢 Share Alert:\n\n${alert.title}\n${alert.description}\n\nSent via Climate Aware - Stay Safe!`);
+            }
+        }
+
+        // Update active alert count in dashboard
+        function updateAlertCount() {
+            const activeCount = alerts.length;
+            localStorage.setItem('active_alert_count', activeCount);
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Toggle push notifications
+        function toggleNotifications() {
+            const toggle = document.getElementById('notificationToggle');
+            notificationsEnabled = !notificationsEnabled;
+            localStorage.setItem('notifications_enabled', notificationsEnabled);
+            
+            if (notificationsEnabled) {
+                toggle.classList.add('active');
+                showToast('🔔 Notifications enabled. You will receive real-time alerts.');
+                // Request notification permission (simulated)
+                if (Notification.permission === 'default') {
+                    Notification.requestPermission();
+                }
+            } else {
+                toggle.classList.remove('active');
+                showToast('🔕 Notifications disabled.');
+            }
+        }
+
+        // Subscribe to location alerts
+        function subscribeToLocation() {
+            const location = document.getElementById('locationInput').value.trim();
+            if (location) {
+                localStorage.setItem('alert_location', location);
+                document.getElementById('subscriptionStatus').innerHTML = `<span style="color: green;">✓ Subscribed to alerts for ${location}</span>`;
+                showToast(`📍 You'll now receive alerts for ${location}`);
+                
+                // Simulate location-based alert
+                setTimeout(() => {
+                    if (notificationsEnabled) {
+                        showToast(`🌊 Weather update for ${location}: Light rain expected tomorrow`);
+                    }
+                }, 2000);
+            } else {
+                document.getElementById('subscriptionStatus').innerHTML = '<span style="color: red;">Please enter a location</span>';
+            }
+        }
+
+        // Simulate new alert (for demo)
+        function simulateNewAlert() {
+            const newAlert = {
+                id: alerts.length + 1,
+                title: "⚠️ New Weather Advisory",
+                description: "Strong winds expected in your area. Secure outdoor objects.",
+                severity: "medium",
+                time: "Just now",
+                icon: "fa-wind",
+                location: "Your Area"
+            };
+            alerts.unshift(newAlert);
+            renderAlerts('all');
+            
+            if (notificationsEnabled) {
+                showToast(`🌬️ New Alert: ${newAlert.title}`);
+                // Browser notification if permitted
+                if (Notification.permission === 'granted') {
+                    new Notification('Climate Aware Alert', { body: newAlert.title, icon: 'https://via.placeholder.com/64' });
+                }
+            }
+            updateAlertCount();
+        }
+
+        // Initialize notification toggle state
+        function initNotificationToggle() {
+            const toggle = document.getElementById('notificationToggle');
+            if (notificationsEnabled) {
+                toggle.classList.add('active');
+            } else {
+                toggle.classList.remove('active');
+            }
+        }
+
+        // Load subscribed location
+        function initSubscribedLocation() {
+            if (subscribedLocation) {
+                document.getElementById('subscriptionStatus').innerHTML = `<span style="color: green;">✓ Subscribed to alerts for ${subscribedLocation}</span>`;
+                document.getElementById('locationInput').value = subscribedLocation;
+            }
+        }
+
+        // Auto-refresh alerts every 30 seconds (simulation)
+        let refreshInterval;
+        function startAutoRefresh() {
+            refreshInterval = setInterval(() => {
+                // Random chance to add a new alert (for demo)
+                if (Math.random() < 0.3) {
+                    simulateNewAlert();
+                }
+            }, 30000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAlerts();
+            initNotificationToggle();
+            initSubscribedLocation();
+            updateAlertCount();
+            startAutoRefresh();
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (refreshInterval) clearInterval(refreshInterval);
+        });
+    </script>
+</body>
+</html>
